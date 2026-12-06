@@ -1,5 +1,5 @@
 //! Talks to the real OS keyring, so it only runs on demand:
-//! `cargo test -p lucy-core --test os_keyring -- --ignored`
+//! `cargo test -p lucy-core --test it os_keyring -- --ignored`
 
 use lucy_core::secrets::{OsKeyring, SecretStore};
 

@@ -70,3 +70,9 @@ sha2 = "0.10"
 url = "2"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Console", "Win32_System_Threading"] }
 widestring = "1.2"
+
+# Dependencies get no debug info in dev builds: every test binary statically
+# links all ~300 of them, so their debug info dominates binary size. Workspace
+# crates keep full debug info, so stepping and inspecting locals still work.
+[profile.dev.package."*"]
+debug = false
