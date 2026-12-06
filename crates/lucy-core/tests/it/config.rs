@@ -46,7 +46,7 @@ fn minimal_config_fills_in_defaults() {
 
 #[test]
 fn example_config_in_docs_parses() {
-    let example = include_str!("../../../docs/config.example.toml");
+    let example = include_str!("../../../../docs/config.example.toml");
     let config = Config::from_toml_str(example).unwrap();
 
     assert_eq!(config.defaults.agent_profile.as_deref(), Some("claude"));
@@ -117,7 +117,7 @@ fn loading_a_missing_file_returns_none() {
 fn saved_config_loads_back_identically() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("nested/lucy/config.toml");
-    let example = include_str!("../../../docs/config.example.toml");
+    let example = include_str!("../../../../docs/config.example.toml");
     let config = Config::from_toml_str(example).unwrap();
 
     config.save(&path).unwrap();

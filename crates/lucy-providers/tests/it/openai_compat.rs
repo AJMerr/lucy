@@ -5,7 +5,7 @@ use lucy_providers::testing::{FakeResponse, FakeServer};
 use lucy_providers::{ChatRequest, Provider, ProviderError, StreamEvent, ToolSpec, Usage};
 use serde_json::json;
 
-const TEXT: &str = include_str!("fixtures/openai_compat/text.sse");
+const TEXT: &str = include_str!("../fixtures/openai_compat/text.sse");
 
 fn provider(server: &FakeServer, api_key: Option<&str>) -> OpenAiCompat {
     OpenAiCompat::new(OpenAiCompatConfig {
@@ -193,7 +193,7 @@ async fn unreachable_server_is_unavailable_and_names_the_url() {
 /// (prompt: "Say hello in exactly five words."). ~800 events, mostly reasoning.
 #[tokio::test]
 async fn real_ollama_qwen3_capture_yields_only_the_answer() {
-    let capture = include_str!("fixtures/openai_compat/captured_ollama_qwen3.sse");
+    let capture = include_str!("../fixtures/openai_compat/captured_ollama_qwen3.sse");
     let server = FakeServer::start([FakeResponse::sse(capture).chunk_size(4096)]).await;
 
     let (events, err) = collect(&provider(&server, None)).await;
@@ -312,7 +312,7 @@ async fn sends_tools_and_tool_history_as_functions() {
 
 #[tokio::test]
 async fn tool_calls_streamed_in_fragments_arrive_whole() {
-    let fixture = include_str!("fixtures/openai_compat/tool_calls.sse");
+    let fixture = include_str!("../fixtures/openai_compat/tool_calls.sse");
     // Tiny chunks split events, JSON and multi-byte characters at arbitrary points.
     let server = FakeServer::start([FakeResponse::sse(fixture).chunk_size(5)]).await;
 
@@ -390,7 +390,7 @@ async fn calls_without_an_id_or_index_get_distinct_ids() {
 /// notes.txt say? Read it."). Reasoning, then one whole tool call, then two finish chunks.
 #[tokio::test]
 async fn real_ollama_qwen3_tool_call_capture_yields_just_the_call() {
-    let capture = include_str!("fixtures/openai_compat/captured_ollama_qwen3_tool_call.sse");
+    let capture = include_str!("../fixtures/openai_compat/captured_ollama_qwen3_tool_call.sse");
     let server = FakeServer::start([FakeResponse::sse(capture).chunk_size(512)]).await;
 
     let (events, err) = collect(&provider(&server, None)).await;
@@ -416,7 +416,7 @@ async fn real_ollama_qwen3_tool_call_capture_yields_just_the_call() {
 /// Usage arrives in a final chunk with no choices, after the finish chunk.
 #[tokio::test]
 async fn real_ollama_capture_reports_token_usage_before_done() {
-    let capture = include_str!("fixtures/openai_compat/captured_ollama_qwen3_usage.sse");
+    let capture = include_str!("../fixtures/openai_compat/captured_ollama_qwen3_usage.sse");
     let server = FakeServer::start([FakeResponse::sse(capture).chunk_size(8192)]).await;
 
     let (events, err) = collect(&provider(&server, None)).await;

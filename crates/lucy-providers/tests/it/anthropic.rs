@@ -5,7 +5,7 @@ use lucy_providers::testing::{FakeResponse, FakeServer};
 use lucy_providers::{ChatRequest, Provider, ProviderError, StreamEvent, ToolSpec, Usage};
 use serde_json::json;
 
-const TEXT: &str = include_str!("fixtures/anthropic/text.sse");
+const TEXT: &str = include_str!("../fixtures/anthropic/text.sse");
 
 fn provider(server: &FakeServer) -> Anthropic {
     Anthropic::new(AnthropicConfig {
@@ -250,7 +250,7 @@ async fn sends_tools_and_tool_history_as_content_blocks() {
 
 #[tokio::test]
 async fn tool_use_streamed_in_fragments_arrives_whole() {
-    let fixture = include_str!("fixtures/anthropic/tool_use.sse");
+    let fixture = include_str!("../fixtures/anthropic/tool_use.sse");
     let server = FakeServer::start([FakeResponse::sse(fixture).chunk_size(5)]).await;
 
     let (events, err) = collect(&provider(&server)).await;
